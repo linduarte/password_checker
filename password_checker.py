@@ -1,33 +1,35 @@
-# Scores any password out of 5 and explains every weakness found
-def check_password(password):
+""" Scores any password out of 5 and explains every weakness found """
+def check_password(candidate):
+    """Return a password score out of five and a list of detected issues."""
     score = 0
     issues = []
-    if len(password) >= 8:
+    if len(candidate) >= 8:
         score += 1
     else:
         issues.append("Too short - use at least 8 characters.")
-    has_upper = any(c.isupper() for c in password)
+    has_upper = any(c.isupper() for c in candidate)
     if has_upper:
         score += 1
     else:
         issues.append("No uppercase letters - add at least one capital.")
-    has_digit = any(c.isdigit() for c in password)
+    has_digit = any(c.isdigit() for c in candidate)
     if has_digit:
         score += 1
     else:
         issues.append("No numbers - add at least one digit.")
     special_chars = "!@#$%^&*()_+-=[]{}|;:,.<>?"
-    has_special = any(c in special_chars for c in password)
+    has_special = any(c in special_chars for c in candidate)
     if has_special:
         score += 1
     else:
         issues.append("No special characters - try ! @ # or $.")
-    if len(password) >= 12:
+    if len(candidate) >= 12:
         score += 1
     return score, issues
 
 
 def get_verdict(score):
+    """Return the strength verdict corresponding to a password score."""
     if score <= 1:
         return "VERY WEAK"
     elif score == 2:
@@ -41,6 +43,7 @@ def get_verdict(score):
 
 
 def print_results(score, issues):
+    """Print the password score, verdict, and any detected issues."""
     verdict = get_verdict(score)
     print(f"Score: {score} / 5")
     print(f"Verdict: {verdict}")
@@ -63,5 +66,5 @@ while True:
     if password.lower() == "quit":
         print("Goodbye.")
         break
-    score, issues = check_password(password)
-    print_results(score, issues)
+    password_score, detected_issues = check_password(password)
+    print_results(password_score, detected_issues)
